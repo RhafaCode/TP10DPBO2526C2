@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Daftar Buku (Books)</h3>
+    <a href="index.php?entity=books&action=create" class="btn btn-primary">+ Tambah Buku</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th width="60">ID</th>
+                    <th>Judul Buku</th>
+                    <th>Penulis</th>
+                    <th width="90">Stok</th>
+                    <th>Kategori & Rak</th>
+                    <th width="160">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{rows}}
+            </tbody>
+        </table>
+    </div>
+</div>

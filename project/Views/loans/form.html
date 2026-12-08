@@ -1,0 +1,39 @@
+<div class="col-lg-6 mx-auto">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">{{form_title}}</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{form_action}}">
+                <div class="mb-3">
+                    <label class="form-label">Judul Buku</label>
+                    <select name="book_id" class="form-select" required>
+                        {{book_options}}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Anggota Peminjam</label>
+                    <select name="member_id" class="form-select" required>
+                        {{member_options}}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Tanggal Pinjam</label>
+                    <input type="date" name="loan_date" value="{{loan_date}}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Tanggal Kembali</label>
+                    <input type="date" name="return_date" value="{{return_date}}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Status Peminjaman</label>
+                    <select name="status" class="form-select" required>
+                        {{status_options}}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">{{submit_label}}</button>
+                <a href="index.php?entity=loans&action=index" class="btn btn-secondary">Batal</a>
+            </form>
+        </div>
+    </div>
+</div>

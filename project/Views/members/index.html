@@ -1,0 +1,22 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Daftar Anggota Perpustakaan (Members)</h3>
+    <a href="index.php?entity=members&action=create" class="btn btn-primary">+ Tambah Anggota</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th width="60">ID</th>
+                    <th>Nama Anggota</th>
+                    <th>Email</th>
+                    <th>No. Telepon</th>
+                    <th width="160">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{rows}}
+            </tbody>
+        </table>
+    </div>
+</div>

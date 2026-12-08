@@ -1,0 +1,21 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Daftar Kategori Buku (Categories)</h3>
+    <a href="index.php?entity=categories&action=create" class="btn btn-primary">+ Tambah Kategori</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th width="60">ID</th>
+                    <th>Nama Kategori</th>
+                    <th>Kode Rak</th>
+                    <th width="160">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{rows}}
+            </tbody>
+        </table>
+    </div>
+</div>

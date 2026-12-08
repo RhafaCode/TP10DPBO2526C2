@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{page_title}}</title>
+    <!-- memuat font komik dan bootstrap untuk utilitas grid yang sudah dipakai view. -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- menyatukan warna dan komponen agar seluruh halaman konsisten dengan referensi. -->
+    <style>
+        :root {
+            --ink: #171717;
+            --paper: #fffdf5;
+            --yellow: #ffd51e;
+            --red: #e8232d;
+            --blue: #1f56d6;
+            --green: #19a65b;
+            --comic-display: 'Bangers', 'Impact', sans-serif;
+            --comic-body: 'Comic Neue', 'Comic Sans MS', sans-serif;
+        }
+
+        /* menjaga ukuran komponen dan warna dasar tetap stabil di semua halaman. */
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 28px 16px;
+            color: var(--ink);
+            font-family: var(--comic-body);
+            font-weight: 700;
+            background-color: #f3c614;
+            background-image: radial-gradient(var(--red) 22%, transparent 24%);
+            background-size: 14px 14px;
+        }
+
+        /* membingkai aplikasi seperti halaman komik pada contoh perlindungan satwa. */
+        .app-panel {
+            position: relative;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px 28px 36px;
+            border: 4px solid var(--ink);
+            background: var(--paper);
+            box-shadow: 9px 9px 0 var(--ink);
+        }
+
+        /* menempatkan nama aplikasi pada pita kuning sebagai penanda halaman. */
+        .brand-row { position: relative; margin-bottom: 20px; }
+        .navbar-brand {
+            display: inline-block;
+            margin: 0 0 4px 0;
+            padding: 3px 16px 5px;
+            border: 4px solid var(--ink);
+            background: var(--yellow);
+            box-shadow: 5px 5px 0 var(--ink);
+            color: var(--ink);
+            font-family: var(--comic-display);
+            font-size: 2rem;
+            line-height: 1.15;
+            text-decoration: none;
+            transform: rotate(-1.5deg);
+        }
+
+        /* menambahkan aksen ledakan kecil tanpa mengganggu navigasi. */
+        .burst {
+            position: absolute;
+            top: -25px;
+            right: -14px;
+            display: grid;
+            width: 92px;
+            aspect-ratio: 1;
+            place-items: center;
+            background: var(--yellow);
+            clip-path: polygon(50% 0,61% 18%,80% 8%,78% 30%,100% 32%,86% 50%,100% 68%,78% 70%,80% 92%,61% 82%,50% 100%,39% 82%,20% 92%,22% 70%,0 68%,14% 50%,0 32%,22% 30%,20% 8%,39% 18%);
+            color: var(--ink);
+            font-family: var(--comic-display);
+            font-size: 1.25rem;
+            transform: rotate(10deg);
+        }
+
+        /* membuat tautan navigasi terasa seperti tab komik yang aktif dan mudah dipindai. */
+        .site-nav { margin: 12px 0 28px; border-bottom: 3px solid var(--ink); }
+        .navbar-nav { display: flex; flex-direction: row; flex-wrap: wrap; gap: 7px; padding: 0 0 8px; }
+        .nav-link {
+            padding: 6px 12px !important;
+            border: 2px solid var(--ink);
+            background: #fff;
+            box-shadow: 3px 3px 0 var(--ink);
+            color: var(--ink);
+            font-family: var(--comic-display);
+            font-size: 1.05rem;
+            text-decoration: none;
+        }
+        .nav-link:hover, .nav-link.active { background: var(--blue); color: #fff; }
+
+        /* memberi judul halaman dan aksi utama kontras seperti pita subjudul. */
+        .page-content h3 {
+            display: inline-block;
+            margin: 0;
+            padding: 3px 12px;
+            border: 3px solid var(--ink);
+            background: var(--blue);
+            box-shadow: 4px 4px 0 var(--ink);
+            color: #fff;
+            font-family: var(--comic-display);
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+        .page-content > .d-flex { flex-wrap: wrap; gap: 14px; margin-bottom: 18px !important; }
+
+        /* menjadikan tabel sebagai bidang utama tanpa kartu bertumpuk. */
+        .page-content .card { overflow: hidden; border: 0; border-radius: 0; background: transparent; box-shadow: none !important; }
+        .page-content .card-body { overflow-x: auto; padding: 0 8px 8px 0; }
+        .page-content .table {
+            min-width: 680px;
+            margin: 0;
+            border: 3px solid var(--ink);
+            background: #fff;
+            box-shadow: 5px 5px 0 var(--ink);
+            color: var(--ink);
+            vertical-align: middle;
+        }
+        .page-content .table > :not(caption) > * > * { padding: 9px 10px; border: 2px solid var(--ink); }
+        .page-content .table thead th {
+            background-color: var(--yellow);
+            background-image: radial-gradient(rgba(0,0,0,.28) 20%, transparent 22%);
+            background-size: 6px 6px;
+            color: var(--ink);
+            font-family: var(--comic-display);
+            font-size: 1rem;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+        .page-content .table tbody tr:nth-child(even) > * { background-color: #fff7d9; }
+        .page-content .table tbody tr:hover > * { background-color: #ffe9a8; }
+
+        /* memberi warna aksi sesuai fungsi tanpa mengubah tautan atau formulir. */
+        .btn {
+            border: 3px solid var(--ink);
+            border-radius: 0;
+            box-shadow: 3px 3px 0 var(--ink);
+            font-family: var(--comic-display);
+            letter-spacing: .4px;
+            transition: transform .08s, box-shadow .08s;
+        }
+        .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+        .btn-primary { border-color: var(--ink); background: var(--blue); }
+        .btn-success { border-color: var(--ink); background: var(--green); }
+        .btn-warning { border-color: var(--ink); background: var(--yellow); color: var(--ink); }
+        .btn-danger { border-color: var(--ink); background: var(--red); }
+        .btn-secondary { border-color: var(--ink); background: #555; }
+        .badge { border: 2px solid var(--ink); border-radius: 0; box-shadow: 2px 2px 0 var(--ink); }
+
+        /* memberi bidang formulir garis tegas dan fokus yang terlihat. */
+        .page-content .card:has(form) { max-width: 680px; margin: 0 auto; border: 3px solid var(--ink); background: #fff; box-shadow: 5px 5px 0 var(--ink) !important; }
+        .page-content .card:has(form) .card-header { padding: 10px 14px; border-bottom: 3px solid var(--ink); border-radius: 0; background: var(--yellow) !important; color: var(--ink) !important; }
+        .page-content .card:has(form) .card-header h5 { font-family: var(--comic-display); font-size: 1.35rem; font-weight: 400; }
+        .page-content .card:has(form) .card-body { overflow: visible; padding: 20px; }
+        .form-label { margin-bottom: 6px; font-weight: 700; }
+        .form-control, .form-select {
+            min-height: 40px;
+            border: 2px solid var(--ink);
+            border-radius: 0;
+            box-shadow: 3px 3px 0 var(--ink);
+            color: var(--ink);
+            font: inherit;
+        }
+        .form-control:focus, .form-select:focus { border-color: var(--ink); background: #fff8c7; box-shadow: 4px 4px 0 var(--red); }
+
+        /* empilhando controles e reduzindo margens em telas estreitas. */
+        @media (max-width: 640px) {
+            body { padding: 16px 10px; }
+            .app-panel { padding: 24px 16px 28px; }
+            .navbar-brand { max-width: calc(100% - 55px); font-size: 1.6rem; }
+            .burst { top: -20px; right: -8px; width: 72px; font-size: 1rem; }
+            .site-nav { margin-bottom: 22px; }
+            .navbar-nav { gap: 6px; }
+            .nav-link { padding: 5px 9px !important; font-size: .95rem; }
+            .page-content > .d-flex { align-items: flex-start !important; }
+            .page-content h3 { font-size: 1.2rem; }
+            .page-content .table { min-width: 720px; }
+        }
+
+        /* menghilangkan gerakan saat pengguna mengaktifkan pengurangan animasi. */
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    </style>
+</head>
+<body>
+<!-- menyatukan identitas, navigasi, dan isi dari semua halaman perpustakaan. -->
+<main class="app-panel">
+    <!-- menampilkan nama aplikasi dan aksen komik pada bagian atas. -->
+    <header class="brand-row">
+        <a class="navbar-brand" href="index.php">Perpustakaan</a>
+        <span class="burst" aria-hidden="true">BACA!</span>
+    </header>
+    <!-- mempertahankan empat menu entitas sesuai struktur tugas praktikum. -->
+    <nav class="site-nav" aria-label="navigasi utama">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link {{active_books}}" href="index.php?entity=books&action=index">Buku</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{active_categories}}" href="index.php?entity=categories&action=index">Kategori</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{active_members}}" href="index.php?entity=members&action=index">Anggota</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{active_loans}}" href="index.php?entity=loans&action=index">Peminjaman</a>
+                </li>
+            </ul>
+    </nav>
+    <!-- menyisipkan halaman daftar atau formulir yang dirender viewmodel. -->
+    <div class="page-content">
+        {{content}}
+    </div>
+</main>
+</body>
+</html>

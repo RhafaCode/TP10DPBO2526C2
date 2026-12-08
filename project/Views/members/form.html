@@ -1,0 +1,25 @@
+<div class="col-lg-6 mx-auto">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">{{form_title}}</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{form_action}}">
+                <div class="mb-3">
+                    <label class="form-label">Nama Anggota</label>
+                    <input type="text" name="member_name" value="{{member_name}}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" value="{{email}}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">No. Telepon</label>
+                    <input type="text" name="phone" value="{{phone}}" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-success">{{submit_label}}</button>
+                <a href="index.php?entity=members&action=index" class="btn btn-secondary">Batal</a>
+            </form>
+        </div>
+    </div>
+</div>

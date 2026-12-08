@@ -1,0 +1,31 @@
+<div class="col-lg-6 mx-auto">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">{{form_title}}</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{form_action}}">
+                <div class="mb-3">
+                    <label class="form-label">Judul Buku</label>
+                    <input type="text" name="title" value="{{title}}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Penulis</label>
+                    <input type="text" name="author" value="{{author}}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Stok</label>
+                    <input type="number" name="stock" min="0" value="{{stock}}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Kategori Buku</label>
+                    <select name="category_id" class="form-select">
+                        {{category_options}}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">{{submit_label}}</button>
+                <a href="index.php?entity=books&action=index" class="btn btn-secondary">Batal</a>
+            </form>
+        </div>
+    </div>
+</div>
